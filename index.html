@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#4a3024">
+  <title>Evie Baker Cake Costing</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand-mark" aria-hidden="true">EB</div>
+    <div>
+      <p class="eyebrow">EVIE BAKER</p>
+      <h1>CAKE COSTING</h1>
+    </div>
+  </header>
+
+  <nav class="main-nav" aria-label="Main navigation">
+    <a class="nav-link active" href="#ingredients" aria-current="page">
+      <span aria-hidden="true">◈</span> Ingredients
+    </a>
+  </nav>
+
+  <main id="ingredients" class="page-container">
+    <section class="page-heading">
+      <div>
+        <p class="eyebrow">INGREDIENT DATABASE</p>
+        <h2>Manage ingredients</h2>
+      </div>
+      <div class="ingredient-count" id="ingredientCount">0 ingredients</div>
+    </section>
+
+    <section class="form-card" aria-labelledby="formTitle">
+      <h3 id="formTitle">Add ingredient</h3>
+      <form id="ingredientForm" novalidate>
+        <input type="hidden" id="ingredientId">
+
+        <div class="form-grid">
+          <div class="field field-wide">
+            <label for="ingredientName">Ingredient name</label>
+            <input id="ingredientName" name="name" type="text" placeholder="e.g. Flour" required maxlength="80">
+          </div>
+
+          <div class="field">
+            <label for="purchaseQuantity">Purchase quantity</label>
+            <input id="purchaseQuantity" name="quantity" type="number" placeholder="1000" required min="0.001" step="any">
+          </div>
+
+          <div class="field">
+            <label for="purchaseUnit">Purchase unit</label>
+            <select id="purchaseUnit" name="unit" required>
+              <option value="kg">Kilograms (kg)</option>
+              <option value="g">Grams (g)</option>
+              <option value="litres">Litres</option>
+              <option value="ml">Millilitres (ml)</option>
+              <option value="pieces">Pieces</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="purchasePrice">Purchase price</label>
+            <div class="money-input">
+              <span>GHS</span>
+              <input id="purchasePrice" name="price" type="number" placeholder="70.00" required min="0.01" step="0.01">
+            </div>
+          </div>
+
+          <div class="field cost-preview">
+            <span>Calculated cost</span>
+            <strong id="costPreview">GHS 0.00 per unit</strong>
+          </div>
+        </div>
+
+        <p class="form-error" id="formError" role="alert"></p>
+
+        <div class="form-actions">
+          <button class="button button-primary" id="saveButton" type="submit">Save ingredient</button>
+          <button class="button button-secondary" id="cancelButton" type="button" hidden>Cancel edit</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="database-section" aria-labelledby="databaseTitle">
+      <div class="database-heading">
+        <h3 id="databaseTitle">Saved ingredients</h3>
+        <label class="search-box" for="searchInput">
+          <span aria-hidden="true">⌕</span>
+          <input id="searchInput" type="search" placeholder="Search ingredients">
+        </label>
+      </div>
+
+      <div id="ingredientList" class="ingredient-list"></div>
+
+      <div id="emptyState" class="empty-state">
+        <div class="empty-icon" aria-hidden="true">◈</div>
+        <h3>No ingredients yet</h3>
+        <p>Add your first ingredient using the form above.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
