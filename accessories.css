@@ -1,0 +1,10 @@
+.accessory-page-intro { margin: -10px 0 24px; color: var(--muted); line-height: 1.55; }
+.accessory-manager { margin-top: 20px; }
+.accessory-form-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.accessory-unit-preview { margin: 14px 0 4px; color: var(--coffee); font-weight: 800; }
+.accessory-items { display: grid; gap: 10px; }
+.accessory-item-card { display: flex; justify-content: space-between; align-items: center; gap: 18px; padding: 16px 18px; background: var(--white); border: 1px solid var(--border); border-left: 4px solid var(--mustard); border-radius: 10px; }
+.accessory-item-info h4 { margin: 0 0 5px; color: var(--coffee); font: 700 18px Georgia, serif; }
+.accessory-item-info p { margin: 0; color: var(--muted); font-size: 13px; }
+@media (max-width: 820px) { .accessory-form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 620px) { .accessory-form-grid { grid-template-columns: 1fr; } .accessory-item-card { align-items: flex-start; flex-direction: column; } }
