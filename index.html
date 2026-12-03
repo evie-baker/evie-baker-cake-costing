@@ -7,12 +7,14 @@
   <title>Evie Baker Cake Costing</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="updates.css">
+  <link rel="stylesheet" href="frosting.css">
 </head>
 <body>
   <header class="app-header"><div class="brand-mark" aria-hidden="true">EB</div><div><p class="eyebrow">EVIE BAKER</p><h1>CAKE COSTING</h1></div></header>
   <nav class="main-nav" aria-label="Main navigation">
     <a class="nav-link active" href="#ingredients" data-view-link="ingredients" aria-current="page"><span aria-hidden="true">◈</span> Ingredients</a>
     <a class="nav-link" href="#recipes" data-view-link="recipes"><span aria-hidden="true">✿</span> Recipes</a>
+    <a class="nav-link" href="#frosting" data-view-link="frosting"><span aria-hidden="true">❋</span> Frosting</a>
   </nav>
 
   <main id="ingredients" class="page-container app-view">
@@ -52,6 +54,36 @@
     <section class="recipe-detail form-card" id="recipeDetail" hidden aria-live="polite"></section>
     <section class="database-section recipe-library" aria-labelledby="recipeLibraryTitle"><div class="database-heading"><h3 id="recipeLibraryTitle">Your recipes</h3><label class="search-box" for="recipeSearch"><span aria-hidden="true">⌕</span><input id="recipeSearch" type="search" placeholder="Search recipes"></label></div><div id="recipeList" class="recipe-list"></div><div id="recipeEmptyState" class="empty-state"><div class="empty-icon" aria-hidden="true">✿</div><h3>No recipes yet</h3><p>Create a recipe to see its cost and scale it whenever you need.</p></div></section>
   </main>
+
+  <main id="frosting" class="page-container app-view" hidden>
+    <section class="page-heading"><div><p class="eyebrow">FROSTING RECIPES & USAGE</p><h2>Frosting library</h2></div><button class="button button-primary" id="newFrostingButton" type="button">+ New frosting</button></section>
+    <p class="section-intro">Save frosting batches and the amounts you have recorded for specific cake sizes and layer counts. Suggestions appear only for exact saved size matches.</p>
+    <section class="form-card frosting-editor" id="frostingEditor" hidden aria-labelledby="frostingFormTitle">
+      <h3 id="frostingFormTitle">Create frosting recipe</h3>
+      <form id="frostingForm" novalidate>
+        <input id="frostingId" type="hidden">
+        <div class="field frosting-name"><label for="frostingName">Frosting name</label><input id="frostingName" maxlength="100" placeholder="e.g. Whipped cream" required></div>
+        <div class="recipe-lines-heading"><h4>Batch ingredients</h4><button class="button button-secondary button-small" id="addFrostingIngredient" type="button">+ Add ingredient</button></div>
+        <div id="frostingLines" class="recipe-lines"></div>
+        <div class="frosting-yield"><h4>Finished batch yield</h4><p class="helper-text">Enter the amount of ready-to-use frosting this batch makes.</p><div class="yield-fields"><div class="field"><label for="frostingYieldQuantity">Yield quantity</label><input id="frostingYieldQuantity" type="number" min="0.0001" step="any" placeholder="e.g. 1000" required></div><div class="field"><label for="frostingYieldUnit">Yield unit</label><select id="frostingYieldUnit" required></select></div></div></div>
+        <div class="recipe-lines-heading"><h4>Recorded use by cake size</h4><button class="button button-secondary button-small" id="addFrostingUsage" type="button">+ Add size usage</button></div>
+        <p class="helper-text">Only enter sizes and layer counts for which you know the quantity. No values are filled in for unrecorded combinations.</p>
+        <div id="frostingUsages" class="frosting-usages"></div>
+        <p class="form-error" id="frostingFormError" role="alert"></p>
+        <div class="form-actions"><button class="button button-primary" type="submit" id="saveFrostingButton">Save frosting</button><button class="button button-secondary" type="button" id="cancelFrostingButton">Cancel</button></div>
+      </form>
+    </section>
+    <section class="frosting-detail form-card" id="frostingDetail" hidden></section>
+    <section class="database-section"><div class="database-heading"><h3>Saved frosting recipes</h3><label class="search-box" for="frostingSearch"><span aria-hidden="true">⌕</span><input id="frostingSearch" type="search" placeholder="Search frosting"></label></div><div id="frostingList" class="recipe-list"></div><div id="frostingEmpty" class="empty-state"><div class="empty-icon" aria-hidden="true">❋</div><h3>No frosting recipes yet</h3><p>Create a frosting batch recipe and add any cake-size usage amounts you know.</p></div></section>
+    <section class="form-card cake-pricing" aria-labelledby="cakePricingTitle"><p class="eyebrow">CAKE COST ESTIMATE</p><h3 id="cakePricingTitle">Add frosting to a cake</h3><p class="helper-text">Choose a saved cake recipe to use its reference diameter and layer count. Suggestions use exact matching entries saved in frosting usage records.</p>
+      <div class="field cake-choice"><label for="pricingCakeSelect">Cake recipe</label><select id="pricingCakeSelect"><option value="">Choose a cake recipe</option></select></div>
+      <p class="cake-match-note" id="cakeMatchNote">Choose a cake recipe. If it has no saved size, enter frosting amounts manually.</p>
+      <div class="recipe-lines-heading"><h4>Frostings for this cake</h4><button class="button button-secondary button-small" id="addCakeFrosting" type="button">+ Add frosting</button></div>
+      <div id="cakeFrostingRows" class="cake-frosting-rows"></div>
+      <div class="cake-frosting-total" id="cakeFrostingTotal">Frosting total: GHS 0.00</div>
+    </section>
+  </main>
   <script src="app.js"></script>
+  <script src="frosting.js"></script>
 </body>
 </html>
