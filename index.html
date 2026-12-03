@@ -14,73 +14,54 @@
   <nav class="main-nav" aria-label="Main navigation">
     <a class="nav-link active" href="#ingredients" data-view-link="ingredients" aria-current="page"><span aria-hidden="true">◈</span> Ingredients</a>
     <a class="nav-link" href="#recipes" data-view-link="recipes"><span aria-hidden="true">✿</span> Recipes</a>
-    <a class="nav-link" href="#frosting" data-view-link="frosting"><span aria-hidden="true">❋</span> Frosting</a>
+    <a class="nav-link" href="#frosting" data-view-link="frosting"><span aria-hidden="true">❋</span> Filling & frosting</a>
   </nav>
 
   <main id="ingredients" class="page-container app-view">
     <section class="page-heading"><div><p class="eyebrow">INGREDIENT DATABASE</p><h2>Manage ingredients</h2></div><div class="ingredient-count" id="ingredientCount">0 ingredients</div></section>
     <section class="form-card" aria-labelledby="formTitle"><h3 id="formTitle">Add ingredient</h3>
-      <form id="ingredientForm" novalidate><input type="hidden" id="ingredientId">
-        <div class="form-grid">
-          <div class="field field-wide"><label for="ingredientName">Ingredient name</label><input id="ingredientName" name="name" type="text" placeholder="e.g. Flour" required maxlength="80"></div>
-          <div class="field"><label for="purchaseQuantity">Purchase quantity</label><input id="purchaseQuantity" name="quantity" type="number" placeholder="1000" required min="0.001" step="any"></div>
-          <div class="field"><label for="purchaseUnit">Purchase unit</label><select id="purchaseUnit" name="unit" required><option value="kg">Kilograms (kg)</option><option value="g">Grams (g)</option><option value="L">Litres (L)</option><option value="ml">Millilitres (ml)</option><option value="pcs">Pieces (pcs)</option><option value="each">Each</option><option value="tablespoon">Tablespoon</option><option value="teaspoon">Teaspoon</option></select></div>
-          <div class="field"><label for="purchasePrice">Purchase price</label><div class="money-input"><span>GHS</span><input id="purchasePrice" name="price" type="number" placeholder="70.00" required min="0.01" step="0.01"></div></div>
-          <div class="field cost-preview"><span>Calculated cost</span><strong id="costPreview">GHS 0.00 per unit</strong></div>
-        </div>
-        <p class="form-error" id="formError" role="alert"></p><div class="form-actions"><button class="button button-primary" id="saveButton" type="submit">Save ingredient</button><button class="button button-secondary" id="cancelButton" type="button" hidden>Cancel edit</button></div>
-      </form>
+      <form id="ingredientForm" novalidate><input type="hidden" id="ingredientId"><div class="form-grid">
+        <div class="field field-wide"><label for="ingredientName">Ingredient name</label><input id="ingredientName" name="name" type="text" placeholder="e.g. Flour" required maxlength="80"></div>
+        <div class="field"><label for="purchaseQuantity">Purchase quantity</label><input id="purchaseQuantity" name="quantity" type="number" placeholder="1000" required min="0.001" step="any"></div>
+        <div class="field"><label for="purchaseUnit">Purchase unit</label><select id="purchaseUnit" name="unit" required><option value="kg">Kilograms (kg)</option><option value="g">Grams (g)</option><option value="L">Litres (L)</option><option value="ml">Millilitres (ml)</option><option value="pcs">Pieces (pcs)</option><option value="each">Each</option><option value="tablespoon">Tablespoon</option><option value="teaspoon">Teaspoon</option></select></div>
+        <div class="field"><label for="purchasePrice">Purchase price</label><div class="money-input"><span>GHS</span><input id="purchasePrice" name="price" type="number" placeholder="70.00" required min="0.01" step="0.01"></div></div>
+        <div class="field cost-preview"><span>Calculated cost</span><strong id="costPreview">GHS 0.00 per unit</strong></div>
+      </div><p class="form-error" id="formError" role="alert"></p><div class="form-actions"><button class="button button-primary" id="saveButton" type="submit">Save ingredient</button><button class="button button-secondary" id="cancelButton" type="button" hidden>Cancel edit</button></div></form>
     </section>
     <section class="database-section" aria-labelledby="databaseTitle"><div class="database-heading"><h3 id="databaseTitle">Saved ingredients</h3><label class="search-box" for="searchInput"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Search ingredients"></label></div><div id="ingredientList" class="ingredient-list"></div><div id="emptyState" class="empty-state"><div class="empty-icon" aria-hidden="true">◈</div><h3>No ingredients yet</h3><p>Add your first ingredient using the form above.</p></div></section>
   </main>
 
   <main id="recipes" class="page-container app-view" hidden>
     <section class="page-heading"><div><p class="eyebrow">CAKE RECIPES · WITHOUT FROSTING OR FILLING</p><h2>Recipe library</h2></div><button class="button button-primary" id="newRecipeButton" type="button">+ New recipe</button></section>
-    <section class="form-card recipe-form-card" id="recipeEditor" hidden aria-labelledby="recipeFormTitle"><h3 id="recipeFormTitle">Create a recipe</h3>
-      <form id="recipeForm" novalidate><input type="hidden" id="recipeId">
-        <div class="field recipe-name-field"><label for="recipeName">Recipe name</label><input id="recipeName" type="text" placeholder="e.g. Classic vanilla cake" maxlength="100" required></div>
-        <section class="cake-config" aria-labelledby="cakeConfigTitle"><div><p class="eyebrow">BASE CAKE CONFIGURATION</p><h4 id="cakeConfigTitle">Reference cake size</h4><p class="helper-text">Optional. This records the standard size for this recipe; it does not change ingredient quantities.</p></div>
-          <div class="cake-config-grid">
-            <div class="field"><label for="cakeDiameter">Cake diameter</label><select id="cakeDiameter"><option value="">Choose diameter</option><option value="4">4 inches</option><option value="5">5 inches</option><option value="6">6 inches</option><option value="7">7 inches</option><option value="8">8 inches</option><option value="9">9 inches</option><option value="10">10 inches</option><option value="12">12 inches</option></select></div>
-            <div class="field"><label for="cakeLayers">Number of layers</label><select id="cakeLayers"><option value="">Choose layers</option><option value="1">1 layer</option><option value="2">2 layers</option><option value="3">3 layers</option><option value="4">4 layers</option><option value="custom">Custom number</option></select><input id="customCakeLayers" type="number" min="1" step="1" placeholder="Enter layers" aria-label="Custom number of cake layers" hidden></div>
-            <div class="field"><label for="cakeHeight">Finished cake height (inches)</label><input id="cakeHeight" type="number" min="0.1" step="any" placeholder="e.g. 4"></div>
-          </div>
-        </section>
-        <div class="recipe-lines-heading"><h4>Ingredients</h4><button class="button button-secondary button-small" id="addRecipeLine" type="button">+ Add ingredient</button></div>
-        <div id="recipeLines" class="recipe-lines"></div><p class="form-error" id="recipeFormError" role="alert"></p>
-        <div class="form-actions"><button class="button button-primary" type="submit" id="saveRecipeButton">Save recipe</button><button class="button button-secondary" type="button" id="cancelRecipeButton">Cancel</button></div>
-      </form>
-    </section>
+    <section class="form-card recipe-form-card" id="recipeEditor" hidden aria-labelledby="recipeFormTitle"><h3 id="recipeFormTitle">Create a recipe</h3><form id="recipeForm" novalidate><input type="hidden" id="recipeId">
+      <div class="field recipe-name-field"><label for="recipeName">Recipe name</label><input id="recipeName" type="text" placeholder="e.g. Classic vanilla cake" maxlength="100" required></div>
+      <section class="cake-config" aria-labelledby="cakeConfigTitle"><div><p class="eyebrow">BASE CAKE CONFIGURATION</p><h4 id="cakeConfigTitle">Reference cake size</h4><p class="helper-text">Optional. This records the standard size for this recipe; it does not change ingredient quantities.</p></div><div class="cake-config-grid">
+        <div class="field"><label for="cakeDiameter">Cake diameter</label><select id="cakeDiameter"><option value="">Choose diameter</option><option value="4">4 inches</option><option value="5">5 inches</option><option value="6">6 inches</option><option value="7">7 inches</option><option value="8">8 inches</option><option value="9">9 inches</option><option value="10">10 inches</option><option value="12">12 inches</option></select></div>
+        <div class="field"><label for="cakeLayers">Number of layers</label><select id="cakeLayers"><option value="">Choose layers</option><option value="1">1 layer</option><option value="2">2 layers</option><option value="3">3 layers</option><option value="4">4 layers</option><option value="custom">Custom number</option></select><input id="customCakeLayers" type="number" min="1" step="1" placeholder="Enter layers" aria-label="Custom number of cake layers" hidden></div>
+        <div class="field"><label for="cakeHeight">Finished cake height (inches)</label><input id="cakeHeight" type="number" min="0.1" step="any" placeholder="e.g. 4"></div>
+      </div></section>
+      <div class="recipe-lines-heading"><h4>Ingredients</h4><button class="button button-secondary button-small" id="addRecipeLine" type="button">+ Add ingredient</button></div><div id="recipeLines" class="recipe-lines"></div><p class="form-error" id="recipeFormError" role="alert"></p><div class="form-actions"><button class="button button-primary" type="submit" id="saveRecipeButton">Save recipe</button><button class="button button-secondary" type="button" id="cancelRecipeButton">Cancel</button></div>
+    </form></section>
     <section class="recipe-detail form-card" id="recipeDetail" hidden aria-live="polite"></section>
     <section class="database-section recipe-library" aria-labelledby="recipeLibraryTitle"><div class="database-heading"><h3 id="recipeLibraryTitle">Your recipes</h3><label class="search-box" for="recipeSearch"><span aria-hidden="true">⌕</span><input id="recipeSearch" type="search" placeholder="Search recipes"></label></div><div id="recipeList" class="recipe-list"></div><div id="recipeEmptyState" class="empty-state"><div class="empty-icon" aria-hidden="true">✿</div><h3>No recipes yet</h3><p>Create a recipe to see its cost and scale it whenever you need.</p></div></section>
   </main>
 
   <main id="frosting" class="page-container app-view" hidden>
-    <section class="page-heading"><div><p class="eyebrow">FROSTING RECIPES & USAGE</p><h2>Frosting library</h2></div><button class="button button-primary" id="newFrostingButton" type="button">+ New frosting</button></section>
-    <p class="section-intro">Save frosting batches and the amounts you have recorded for specific cake sizes and layer counts. Suggestions appear only for exact saved size matches.</p>
-    <section class="form-card frosting-editor" id="frostingEditor" hidden aria-labelledby="frostingFormTitle">
-      <h3 id="frostingFormTitle">Create frosting recipe</h3>
-      <form id="frostingForm" novalidate>
-        <input id="frostingId" type="hidden">
-        <div class="field frosting-name"><label for="frostingName">Frosting name</label><input id="frostingName" maxlength="100" placeholder="e.g. Whipped cream" required></div>
-        <div class="recipe-lines-heading"><h4>Batch ingredients</h4><button class="button button-secondary button-small" id="addFrostingIngredient" type="button">+ Add ingredient</button></div>
-        <div id="frostingLines" class="recipe-lines"></div>
-        <div class="frosting-yield"><h4>Finished batch yield</h4><p class="helper-text">Enter the amount of ready-to-use frosting this batch makes.</p><div class="yield-fields"><div class="field"><label for="frostingYieldQuantity">Yield quantity</label><input id="frostingYieldQuantity" type="number" min="0.0001" step="any" placeholder="e.g. 1000" required></div><div class="field"><label for="frostingYieldUnit">Yield unit</label><select id="frostingYieldUnit" required></select></div></div></div>
-        <div class="recipe-lines-heading"><h4>Recorded use by cake size</h4><button class="button button-secondary button-small" id="addFrostingUsage" type="button">+ Add size usage</button></div>
-        <p class="helper-text">Only enter sizes and layer counts for which you know the quantity. No values are filled in for unrecorded combinations.</p>
-        <div id="frostingUsages" class="frosting-usages"></div>
-        <p class="form-error" id="frostingFormError" role="alert"></p>
-        <div class="form-actions"><button class="button button-primary" type="submit" id="saveFrostingButton">Save frosting</button><button class="button button-secondary" type="button" id="cancelFrostingButton">Cancel</button></div>
-      </form>
-    </section>
+    <section class="page-heading"><div><p class="eyebrow">REUSABLE RECIPES & USAGE</p><h2>Fillings & frostings</h2></div><button class="button button-primary" id="newFrostingButton" type="button">+ New recipe</button></section>
+    <p class="section-intro">Save reusable filling or frosting recipes. Frosting covers the outside and decoration together. Only size and layer usage amounts you enter will be suggested.</p>
+    <section class="form-card frosting-editor" id="frostingEditor" hidden aria-labelledby="frostingFormTitle"><h3 id="frostingFormTitle">Create filling or frosting recipe</h3><form id="frostingForm" novalidate>
+      <input id="frostingId" type="hidden"><div class="field frosting-name"><label for="frostingName">Recipe name</label><input id="frostingName" maxlength="100" placeholder="e.g. Swiss meringue buttercream" required></div>
+      <div class="recipe-lines-heading"><h4>Recipe ingredients</h4><button class="button button-secondary button-small" id="addFrostingIngredient" type="button">+ Add ingredient</button></div><div id="frostingLines" class="recipe-lines"></div>
+      <div class="frosting-yield"><h4>Finished quantity produced</h4><p class="helper-text">Enter the amount of ready-to-use filling or frosting this recipe makes.</p><div class="yield-fields"><div class="field"><label for="frostingYieldQuantity">Finished quantity</label><input id="frostingYieldQuantity" type="number" min="0.0001" step="any" placeholder="e.g. 1000" required></div><div class="field"><label for="frostingYieldUnit">Unit</label><select id="frostingYieldUnit" required></select></div></div></div>
+      <div class="recipe-lines-heading"><h4>Recorded use by cake size</h4><button class="button button-secondary button-small" id="addFrostingUsage" type="button">+ Add size usage</button></div><p class="helper-text">Enter only known amounts. Select whether each saved usage is for filling or frosting.</p><div id="frostingUsages" class="frosting-usages"></div>
+      <p class="form-error" id="frostingFormError" role="alert"></p><div class="form-actions"><button class="button button-primary" type="submit" id="saveFrostingButton">Save recipe</button><button class="button button-secondary" type="button" id="cancelFrostingButton">Cancel</button></div>
+    </form></section>
     <section class="frosting-detail form-card" id="frostingDetail" hidden></section>
-    <section class="database-section"><div class="database-heading"><h3>Saved frosting recipes</h3><label class="search-box" for="frostingSearch"><span aria-hidden="true">⌕</span><input id="frostingSearch" type="search" placeholder="Search frosting"></label></div><div id="frostingList" class="recipe-list"></div><div id="frostingEmpty" class="empty-state"><div class="empty-icon" aria-hidden="true">❋</div><h3>No frosting recipes yet</h3><p>Create a frosting batch recipe and add any cake-size usage amounts you know.</p></div></section>
-    <section class="form-card cake-pricing" aria-labelledby="cakePricingTitle"><p class="eyebrow">CAKE COST ESTIMATE</p><h3 id="cakePricingTitle">Add frosting to a cake</h3><p class="helper-text">Choose a saved cake recipe to use its reference diameter and layer count. Suggestions use exact matching entries saved in frosting usage records.</p>
-      <div class="field cake-choice"><label for="pricingCakeSelect">Cake recipe</label><select id="pricingCakeSelect"><option value="">Choose a cake recipe</option></select></div>
-      <p class="cake-match-note" id="cakeMatchNote">Choose a cake recipe. If it has no saved size, enter frosting amounts manually.</p>
-      <div class="recipe-lines-heading"><h4>Frostings for this cake</h4><button class="button button-secondary button-small" id="addCakeFrosting" type="button">+ Add frosting</button></div>
-      <div id="cakeFrostingRows" class="cake-frosting-rows"></div>
-      <div class="cake-frosting-total" id="cakeFrostingTotal">Frosting total: GHS 0.00</div>
+    <section class="database-section"><div class="database-heading"><h3>Saved filling & frosting recipes</h3><label class="search-box" for="frostingSearch"><span aria-hidden="true">⌕</span><input id="frostingSearch" type="search" placeholder="Search recipes"></label></div><div id="frostingList" class="recipe-list"></div><div id="frostingEmpty" class="empty-state"><div class="empty-icon" aria-hidden="true">❋</div><h3>No saved recipes yet</h3><p>Create a recipe and optionally record its use for specific cake sizes.</p></div></section>
+    <section class="form-card cake-pricing" aria-labelledby="cakePricingTitle"><p class="eyebrow">COST ESTIMATE</p><h3 id="cakePricingTitle">Filling and frosting cost estimate</h3><p class="helper-text">Choose a cake recipe. Saved size and layer information is matched to usage records exactly; missing combinations are never estimated.</p>
+      <div class="field cake-choice"><label for="pricingCakeSelect">Cake recipe</label><select id="pricingCakeSelect"><option value="">Choose a cake recipe</option></select></div><p class="cake-match-note" id="cakeMatchNote">Choose a cake recipe. If it has no saved size, enter quantities manually.</p>
+      <section class="cake-category" aria-labelledby="fillingUsageTitle"><div class="recipe-lines-heading"><h4 id="fillingUsageTitle">Filling</h4><button class="button button-secondary button-small" id="addCakeFilling" type="button">+ Add filling</button></div><div id="cakeFillingRows" class="cake-frosting-rows"></div><div class="cake-frosting-total" id="cakeFillingTotal">Filling total: GHS 0.00</div></section>
+      <section class="cake-category" aria-labelledby="frostingUsageTitle"><div class="recipe-lines-heading"><h4 id="frostingUsageTitle">Frosting (outside & decoration)</h4><button class="button button-secondary button-small" id="addCakeFrosting" type="button">+ Add frosting</button></div><div id="cakeFrostingRows" class="cake-frosting-rows"></div><div class="cake-frosting-total" id="cakeFrostingTotal">Frosting total: GHS 0.00</div></section>
     </section>
   </main>
   <script src="app.js"></script>
