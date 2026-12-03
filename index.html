@@ -6,12 +6,10 @@
   <meta name="theme-color" content="#4a3024">
   <title>Evie Baker Cake Costing</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="updates.css">
 </head>
 <body>
-  <header class="app-header">
-    <div class="brand-mark" aria-hidden="true">EB</div>
-    <div><p class="eyebrow">EVIE BAKER</p><h1>CAKE COSTING</h1></div>
-  </header>
+  <header class="app-header"><div class="brand-mark" aria-hidden="true">EB</div><div><p class="eyebrow">EVIE BAKER</p><h1>CAKE COSTING</h1></div></header>
   <nav class="main-nav" aria-label="Main navigation">
     <a class="nav-link active" href="#ingredients" data-view-link="ingredients" aria-current="page"><span aria-hidden="true">◈</span> Ingredients</a>
     <a class="nav-link" href="#recipes" data-view-link="recipes"><span aria-hidden="true">✿</span> Recipes</a>
@@ -19,50 +17,40 @@
 
   <main id="ingredients" class="page-container app-view">
     <section class="page-heading"><div><p class="eyebrow">INGREDIENT DATABASE</p><h2>Manage ingredients</h2></div><div class="ingredient-count" id="ingredientCount">0 ingredients</div></section>
-    <section class="form-card" aria-labelledby="formTitle">
-      <h3 id="formTitle">Add ingredient</h3>
-      <form id="ingredientForm" novalidate>
-        <input type="hidden" id="ingredientId">
+    <section class="form-card" aria-labelledby="formTitle"><h3 id="formTitle">Add ingredient</h3>
+      <form id="ingredientForm" novalidate><input type="hidden" id="ingredientId">
         <div class="form-grid">
           <div class="field field-wide"><label for="ingredientName">Ingredient name</label><input id="ingredientName" name="name" type="text" placeholder="e.g. Flour" required maxlength="80"></div>
           <div class="field"><label for="purchaseQuantity">Purchase quantity</label><input id="purchaseQuantity" name="quantity" type="number" placeholder="1000" required min="0.001" step="any"></div>
-          <div class="field"><label for="purchaseUnit">Purchase unit</label><select id="purchaseUnit" name="unit" required><option value="kg">Kilograms (kg)</option><option value="g">Grams (g)</option><option value="litres">Litres</option><option value="ml">Millilitres (ml)</option><option value="pieces">Pieces</option></select></div>
+          <div class="field"><label for="purchaseUnit">Purchase unit</label><select id="purchaseUnit" name="unit" required><option value="kg">Kilograms (kg)</option><option value="g">Grams (g)</option><option value="L">Litres (L)</option><option value="ml">Millilitres (ml)</option><option value="pcs">Pieces (pcs)</option><option value="each">Each</option><option value="tablespoon">Tablespoon</option><option value="teaspoon">Teaspoon</option></select></div>
           <div class="field"><label for="purchasePrice">Purchase price</label><div class="money-input"><span>GHS</span><input id="purchasePrice" name="price" type="number" placeholder="70.00" required min="0.01" step="0.01"></div></div>
           <div class="field cost-preview"><span>Calculated cost</span><strong id="costPreview">GHS 0.00 per unit</strong></div>
         </div>
-        <p class="form-error" id="formError" role="alert"></p>
-        <div class="form-actions"><button class="button button-primary" id="saveButton" type="submit">Save ingredient</button><button class="button button-secondary" id="cancelButton" type="button" hidden>Cancel edit</button></div>
+        <p class="form-error" id="formError" role="alert"></p><div class="form-actions"><button class="button button-primary" id="saveButton" type="submit">Save ingredient</button><button class="button button-secondary" id="cancelButton" type="button" hidden>Cancel edit</button></div>
       </form>
     </section>
-    <section class="database-section" aria-labelledby="databaseTitle">
-      <div class="database-heading"><h3 id="databaseTitle">Saved ingredients</h3><label class="search-box" for="searchInput"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Search ingredients"></label></div>
-      <div id="ingredientList" class="ingredient-list"></div>
-      <div id="emptyState" class="empty-state"><div class="empty-icon" aria-hidden="true">◈</div><h3>No ingredients yet</h3><p>Add your first ingredient using the form above.</p></div>
-    </section>
+    <section class="database-section" aria-labelledby="databaseTitle"><div class="database-heading"><h3 id="databaseTitle">Saved ingredients</h3><label class="search-box" for="searchInput"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Search ingredients"></label></div><div id="ingredientList" class="ingredient-list"></div><div id="emptyState" class="empty-state"><div class="empty-icon" aria-hidden="true">◈</div><h3>No ingredients yet</h3><p>Add your first ingredient using the form above.</p></div></section>
   </main>
 
   <main id="recipes" class="page-container app-view" hidden>
     <section class="page-heading"><div><p class="eyebrow">CAKE RECIPES · WITHOUT FROSTING OR FILLING</p><h2>Recipe library</h2></div><button class="button button-primary" id="newRecipeButton" type="button">+ New recipe</button></section>
-
-    <section class="form-card recipe-form-card" id="recipeEditor" hidden aria-labelledby="recipeFormTitle">
-      <h3 id="recipeFormTitle">Create a recipe</h3>
-      <form id="recipeForm" novalidate>
-        <input type="hidden" id="recipeId">
+    <section class="form-card recipe-form-card" id="recipeEditor" hidden aria-labelledby="recipeFormTitle"><h3 id="recipeFormTitle">Create a recipe</h3>
+      <form id="recipeForm" novalidate><input type="hidden" id="recipeId">
         <div class="field recipe-name-field"><label for="recipeName">Recipe name</label><input id="recipeName" type="text" placeholder="e.g. Classic vanilla cake" maxlength="100" required></div>
+        <section class="cake-config" aria-labelledby="cakeConfigTitle"><div><p class="eyebrow">BASE CAKE CONFIGURATION</p><h4 id="cakeConfigTitle">Reference cake size</h4><p class="helper-text">Optional. This records the standard size for this recipe; it does not change ingredient quantities.</p></div>
+          <div class="cake-config-grid">
+            <div class="field"><label for="cakeDiameter">Cake diameter</label><select id="cakeDiameter"><option value="">Choose diameter</option><option value="4">4 inches</option><option value="5">5 inches</option><option value="6">6 inches</option><option value="7">7 inches</option><option value="8">8 inches</option><option value="9">9 inches</option><option value="10">10 inches</option><option value="12">12 inches</option></select></div>
+            <div class="field"><label for="cakeLayers">Number of layers</label><select id="cakeLayers"><option value="">Choose layers</option><option value="1">1 layer</option><option value="2">2 layers</option><option value="3">3 layers</option><option value="4">4 layers</option><option value="custom">Custom number</option></select><input id="customCakeLayers" type="number" min="1" step="1" placeholder="Enter layers" aria-label="Custom number of cake layers" hidden></div>
+            <div class="field"><label for="cakeHeight">Finished cake height (inches)</label><input id="cakeHeight" type="number" min="0.1" step="any" placeholder="e.g. 4"></div>
+          </div>
+        </section>
         <div class="recipe-lines-heading"><h4>Ingredients</h4><button class="button button-secondary button-small" id="addRecipeLine" type="button">+ Add ingredient</button></div>
-        <div id="recipeLines" class="recipe-lines"></div>
-        <p class="form-error" id="recipeFormError" role="alert"></p>
+        <div id="recipeLines" class="recipe-lines"></div><p class="form-error" id="recipeFormError" role="alert"></p>
         <div class="form-actions"><button class="button button-primary" type="submit" id="saveRecipeButton">Save recipe</button><button class="button button-secondary" type="button" id="cancelRecipeButton">Cancel</button></div>
       </form>
     </section>
-
     <section class="recipe-detail form-card" id="recipeDetail" hidden aria-live="polite"></section>
-
-    <section class="database-section recipe-library" aria-labelledby="recipeLibraryTitle">
-      <div class="database-heading"><h3 id="recipeLibraryTitle">Your recipes</h3><label class="search-box" for="recipeSearch"><span aria-hidden="true">⌕</span><input id="recipeSearch" type="search" placeholder="Search recipes"></label></div>
-      <div id="recipeList" class="recipe-list"></div>
-      <div id="recipeEmptyState" class="empty-state"><div class="empty-icon" aria-hidden="true">✿</div><h3>No recipes yet</h3><p>Create a recipe to see its cost and scale it whenever you need.</p></div>
-    </section>
+    <section class="database-section recipe-library" aria-labelledby="recipeLibraryTitle"><div class="database-heading"><h3 id="recipeLibraryTitle">Your recipes</h3><label class="search-box" for="recipeSearch"><span aria-hidden="true">⌕</span><input id="recipeSearch" type="search" placeholder="Search recipes"></label></div><div id="recipeList" class="recipe-list"></div><div id="recipeEmptyState" class="empty-state"><div class="empty-icon" aria-hidden="true">✿</div><h3>No recipes yet</h3><p>Create a recipe to see its cost and scale it whenever you need.</p></div></section>
   </main>
   <script src="app.js"></script>
 </body>

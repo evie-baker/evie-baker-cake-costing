@@ -1,0 +1,7 @@
+.cake-config { margin-top: 24px; padding: 18px; border: 1px solid var(--border); border-radius: 12px; background: var(--cream); }
+.cake-config h4 { margin: 5px 0; color: var(--coffee); font-family: Georgia, serif; font-size: 19px; }
+.helper-text { margin: 0 0 15px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.cake-config-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.cake-config-grid input, .cake-config-grid select { background: var(--white); }
+.cake-size-detail { margin: 18px 0 0; padding: 12px 14px; border-radius: 8px; background: var(--cream); color: var(--coffee); font-size: 13px; font-weight: 700; line-height: 1.5; }
+@media (max-width: 620px) { .cake-config { padding: 14px; } .cake-config-grid { grid-template-columns: 1fr; } }
