@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="updates.css">
   <link rel="stylesheet" href="frosting.css">
+  <link rel="stylesheet" href="size-scaling.css">
 </head>
 <body>
   <header class="app-header"><div class="brand-mark" aria-hidden="true">EB</div><div><p class="eyebrow">EVIE BAKER</p><h1>CAKE COSTING</h1></div></header>
@@ -43,6 +44,25 @@
       <div class="recipe-lines-heading"><h4>Ingredients</h4><button class="button button-secondary button-small" id="addRecipeLine" type="button">+ Add ingredient</button></div><div id="recipeLines" class="recipe-lines"></div><p class="form-error" id="recipeFormError" role="alert"></p><div class="form-actions"><button class="button button-primary" type="submit" id="saveRecipeButton">Save recipe</button><button class="button button-secondary" type="button" id="cancelRecipeButton">Cancel</button></div>
     </form></section>
     <section class="recipe-detail form-card" id="recipeDetail" hidden aria-live="polite"></section>
+    <section class="form-card sponge-sizer" aria-labelledby="spongeSizerTitle">
+      <p class="eyebrow">SPONGE SIZE ESTIMATE</p><h3 id="spongeSizerTitle">Adjust a recipe for another cake size</h3>
+      <p class="helper-text">This is an estimate based on cake volume. Suggested amounts are temporary and do not change your saved recipe. Filling and frosting are calculated separately.</p>
+      <div class="field sizer-recipe-field"><label for="sizerRecipe">Saved sponge recipe</label><select id="sizerRecipe"><option value="">Choose a recipe</option></select></div>
+      <div class="sizer-size-grid">
+        <div class="sizer-size-card"><h4>New cake size</h4><div class="sizer-size-fields">
+          <div class="field"><label for="targetDiameter">Diameter</label><select id="targetDiameter"><option value="">Choose diameter</option><option value="4">4 inches</option><option value="5">5 inches</option><option value="6">6 inches</option><option value="7">7 inches</option><option value="8">8 inches</option><option value="9">9 inches</option><option value="10">10 inches</option><option value="12">12 inches</option></select></div>
+          <div class="field"><label for="targetLayers">Layers</label><input id="targetLayers" type="number" min="1" step="1" placeholder="e.g. 2"></div>
+          <div class="field"><label for="targetHeight">Finished height (inches)</label><input id="targetHeight" type="number" min="0.1" step="any" placeholder="e.g. 4"></div>
+        </div></div>
+      </div>
+      <p class="sizer-note" id="sizerNote" aria-live="polite">Choose a saved recipe with a base cake size to begin.</p>
+      <div class="sizer-results" id="sizerResults" hidden>
+        <p class="sizer-factor" id="sizerFactor"></p>
+        <p class="helper-text sizer-method">Estimate formula: pan area × finished cake height. Layer count is used to calculate per-layer height, not multiplied again, so layers and height are not double-counted.</p>
+        <div class="recipe-cost-table" id="sizerIngredientRows"></div>
+        <div class="recipe-grand-total" id="sizerGrandTotal">Estimated adjusted recipe cost: GHS 0.00</div>
+      </div>
+    </section>
     <section class="database-section recipe-library" aria-labelledby="recipeLibraryTitle"><div class="database-heading"><h3 id="recipeLibraryTitle">Your recipes</h3><label class="search-box" for="recipeSearch"><span aria-hidden="true">⌕</span><input id="recipeSearch" type="search" placeholder="Search recipes"></label></div><div id="recipeList" class="recipe-list"></div><div id="recipeEmptyState" class="empty-state"><div class="empty-icon" aria-hidden="true">✿</div><h3>No recipes yet</h3><p>Create a recipe to see its cost and scale it whenever you need.</p></div></section>
   </main>
 
@@ -59,12 +79,13 @@
     <section class="frosting-detail form-card" id="frostingDetail" hidden></section>
     <section class="database-section"><div class="database-heading"><h3>Saved filling & frosting recipes</h3><label class="search-box" for="frostingSearch"><span aria-hidden="true">⌕</span><input id="frostingSearch" type="search" placeholder="Search recipes"></label></div><div id="frostingList" class="recipe-list"></div><div id="frostingEmpty" class="empty-state"><div class="empty-icon" aria-hidden="true">❋</div><h3>No saved recipes yet</h3><p>Create a recipe and optionally record its use for specific cake sizes.</p></div></section>
     <section class="form-card cake-pricing" aria-labelledby="cakePricingTitle"><p class="eyebrow">COST ESTIMATE</p><h3 id="cakePricingTitle">Filling and frosting cost estimate</h3><p class="helper-text">Choose a cake recipe. Saved size and layer information is matched to usage records exactly; missing combinations are never estimated.</p>
-      <div class="field cake-choice"><label for="pricingCakeSelect">Cake recipe</label><select id="pricingCakeSelect"><option value="">Choose a cake recipe</option></select></div><p class="cake-match-note" id="cakeMatchNote">Choose a cake recipe. If it has no saved size, enter quantities manually.</p>
+      <div class="field cake-choice"><label for="pricingCakeSelect">Cake recipe</label><select id="pricingCakeSelect"><option value="">Choose a cake recipe</option></select></div><p class="cake-match-note" id="cakeMatchNote">Choose a cake recipe. If its size is not recorded, enter quantities manually.</p>
       <section class="cake-category" aria-labelledby="fillingUsageTitle"><div class="recipe-lines-heading"><h4 id="fillingUsageTitle">Filling</h4><button class="button button-secondary button-small" id="addCakeFilling" type="button">+ Add filling</button></div><div id="cakeFillingRows" class="cake-frosting-rows"></div><div class="cake-frosting-total" id="cakeFillingTotal">Filling total: GHS 0.00</div></section>
       <section class="cake-category" aria-labelledby="frostingUsageTitle"><div class="recipe-lines-heading"><h4 id="frostingUsageTitle">Frosting (outside & decoration)</h4><button class="button button-secondary button-small" id="addCakeFrosting" type="button">+ Add frosting</button></div><div id="cakeFrostingRows" class="cake-frosting-rows"></div><div class="cake-frosting-total" id="cakeFrostingTotal">Frosting total: GHS 0.00</div></section>
     </section>
   </main>
   <script src="app.js"></script>
   <script src="frosting.js"></script>
+  <script src="size-scaling.js"></script>
 </body>
 </html>

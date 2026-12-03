@@ -1,0 +1,21 @@
+.sponge-sizer { margin: 28px 0; }
+.sponge-sizer h3 { margin: 5px 0 8px; }
+.sizer-recipe-field { max-width: 700px; margin: 20px 0; }
+.sizer-size-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.sizer-size-card { padding: 18px; border-radius: 10px; background: var(--cream); }
+.sizer-size-card h4 { margin: 0 0 14px; color: var(--coffee); font-family: Georgia, serif; font-size: 18px; }
+.sizer-size-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.sizer-note { margin: 16px 0; padding: 12px 14px; border-radius: 8px; background: var(--cream); color: var(--coffee); font-size: 13px; font-weight: 700; line-height: 1.5; }
+.sizer-factor { margin: 18px 0 6px; color: var(--coffee); font-weight: 800; }
+.sizer-method { margin-bottom: 12px; }
+.sizer-row { grid-template-columns: 1fr 1fr 1.6fr .8fr; }
+.sizer-amount-cell { display: flex; align-items: center; gap: 6px; }
+.sizer-amount-cell input { min-width: 70px; height: 40px; padding: 0 8px; }
+.sizer-row .sizer-line-cost { text-align: right; }
+@media (max-width: 720px) {
+  .sizer-size-fields { grid-template-columns: 1fr; }
+  .sizer-row { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .sizer-row span:nth-child(3), .sizer-row .sizer-amount-cell { grid-column: 1 / -1; }
+  .sizer-row .sizer-line-cost { grid-column: 2; }
+  .sizer-row.recipe-cost-header span:nth-child(3) { grid-column: 1 / -1; }
+}
