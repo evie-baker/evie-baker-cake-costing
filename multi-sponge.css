@@ -1,0 +1,20 @@
+.multi-sponge-controls { margin: 8px 0 14px; }
+.multi-sponge-groups { display: grid; gap: 12px; }
+.multi-sponge-card { padding: 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--cream); }
+.multi-sponge-card-heading { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.sponge-flavour-number { color: var(--coffee); font-weight: 800; }
+.multi-sponge-fields { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(140px, .7fr); gap: 12px; }
+.multi-sponge-description { margin: 10px 0 6px; }
+.multi-sponge-ingredients { margin-top: 8px; }
+.multi-sponge-line { grid-template-columns: minmax(130px, 1.5fr) minmax(90px, .8fr) minmax(50px, .4fr) minmax(90px, .8fr); }
+.multi-sponge-line .cost-line-name { overflow-wrap: anywhere; }
+.multi-sponge-subtotal { padding-top: 8px; border-top: 1px solid var(--border); }
+.multi-sponge-footer { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 12px; }
+.sponge-layer-status { color: var(--muted); font-size: 13px; font-weight: 700; }
+.sponge-layer-status.is-valid { color: #39704b; }
+.sponge-layer-status.is-invalid { color: var(--danger); }
+@media (max-width: 620px) {
+  .multi-sponge-fields { grid-template-columns: 1fr; }
+  .multi-sponge-line { grid-template-columns: 1fr 1fr; }
+  .multi-sponge-line .cost-line-name { grid-column: 1 / -1; }
+}
